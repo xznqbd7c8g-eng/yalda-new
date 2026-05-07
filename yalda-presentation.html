@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YALDA · يلدا — A Luxury Presentation</title>
+<meta name="description" content="YALDA — Luxury Furniture & Interior Design · Kuwait · Est. 2005">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Noto+Serif+Arabic:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #C8A96E;
+  --gold-light: #E2C99A;
+  --gold-dark: #8B6F3A;
+  --gold-deep: #6B5128;
+  --bg-0: #0A0908;
+  --bg-1: #100E0B;
+  --bg-2: #14110D;
+  --bg-3: #1B1611;
+  --bg-4: #221C15;
+  --cream: #F5EFE4;
+  --cream-2: #E8DFCF;
+  --muted: #8A7E6E;
+  --muted-2: #5A5247;
+  --line: rgba(200,169,110,0.18);
+  --line-2: rgba(200,169,110,0.08);
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Jost', system-ui, -apple-system, sans-serif;
+  --arabic: 'Noto Serif Arabic', 'Times New Roman', serif;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinema: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*::selection { background: var(--gold); color: var(--bg-0); }
+
+html {
+  background: var(--bg-0);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor, .cursor-dot { display: none !important; }
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ═══ AMBIENT BACKGROUND GLOW ═══ */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 30%, rgba(200,169,110,0.05), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(200,169,110,0.04), transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* ═══ FLOATING PARTICLES ═══ */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 1.5px;
+  height: 1.5px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(0.3px);
+  box-shadow: 0 0 6px rgba(226,201,154,0.6);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0% { transform: translateY(110vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+}
+
+/* ═══ CUSTOM CURSOR ═══ */
+.cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-luxury), height 0.3s var(--ease-luxury), border-color 0.3s;
+  top: 0; left: 0;
+}
+.cursor-dot {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  top: 0; left: 0;
+}
+.cursor.is-hover {
+  width: 60px;
+  height: 60px;
+  border-color: var(--gold-light);
+}
+
+/* ═══ PRELOADER ═══ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-0);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.preloader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 40% at center, rgba(200,169,110,0.06), transparent 70%);
+}
+.pre-mark {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  display: flex;
+  gap: 0.05em;
+  position: relative;
+  margin-bottom: 2rem;
+}
+.pre-mark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.pre-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-bottom: 1.25rem;
+}
+.pre-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+}
+.pre-progress {
+  position: absolute;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+.pre-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ═══ TOP PROGRESS BAR ═══ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1.5px;
+  background: rgba(200,169,110,0.08);
+  z-index: 999;
+}
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  width: 0%;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 10px rgba(200,169,110,0.5);
+}
+
+/* ═══ TOP NAVIGATION ═══ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 1.75rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  transition: background 0.5s var(--ease-luxury), backdrop-filter 0.5s, padding 0.5s;
+}
+.nav.is-scrolled {
+  background: rgba(10,9,8,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1.1rem 3rem;
+  border-bottom: 0.5px solid var(--line-2);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-logo .nav-logo-ar {
+  font-family: var(--arabic);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  opacity: 0.8;
+}
+.nav-menu {
+  display: flex;
+  gap: 2.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav-menu a {
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease-luxury);
+}
+.nav-menu a:hover { color: var(--cream); }
+.nav-menu a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 0.5px solid var(--gold-dark);
+  padding: 0.7rem 1.5rem;
+  transition: all 0.4s var(--ease-luxury);
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--bg-0);
+  border-color: var(--gold);
+  letter-spacing: 0.35em;
+}
+@media (max-width: 900px) {
+  .nav { padding: 1.25rem 1.5rem; }
+  .nav-menu { display: none; }
+}
+
+/* ═══ SECTION SCAFFOLD ═══ */
+.section {
+  position: relative;
+  padding: 12vh 6vw;
+  z-index: 2;
+}
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 0.5px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+.section-title-ar {
+  font-family: var(--arabic);
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  direction: rtl;
+  text-align: left;
+  letter-spacing: 0.02em;
+  margin-bottom: 3rem;
+  opacity: 0.85;
+}
+
+/* Reveal helpers */
+.reveal { opacity: 0; transform: translateY(40px); }
+.reveal-up { overflow: hidden; }
+.reveal-up > * { display: inline-block; transform: translateY(110%); }
+.split-word { overflow: hidden; display: inline-block; }
+.split-word > span { display: inline-block; transform: translateY(110%); }
+
+/* ═══ HERO SECTION ═══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 6vw;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,169,110,0.07), transparent 70%);
+  pointer-events: none;
+}
+.hero-frame {
+  position: absolute;
+  inset: 4rem 4rem;
+  border: 0.5px solid rgba(200,169,110,0.15);
+  pointer-events: none;
+  opacity: 0;
+}
+.hero-corner {
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0;
+}
+.hero-corner.tl { top: 4rem; left: 4rem; border-width: 1px 0 0 1px; }
+.hero-corner.tr { top: 4rem; right: 4rem; border-width: 1px 1px 0 0; }
+.hero-corner.bl { bottom: 4rem; left: 4rem; border-width: 0 0 1px 1px; }
+.hero-corner.br { bottom: 4rem; right: 4rem; border-width: 0 1px 1px 0; }
+
+.hero-pretitle {
+  font-size: 0.7rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+}
+.hero-mark {
+  font-family: var(--serif);
+  font-size: clamp(4rem, 13vw, 10rem);
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  line-height: 0.9;
+  display: flex;
+  gap: 0.05em;
+  text-indent: 0.3em;
+  margin-bottom: 0.5rem;
+}
+.hero-mark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120px) rotateX(-90deg);
+  transform-origin: 50% 50% -50px;
+}
+.hero-mark-ar {
+  font-family: var(--arabic);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  margin-bottom: 3rem;
+  opacity: 0;
+  filter: blur(8px);
+}
+.hero-line {
+  width: 0;
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 2.5rem;
+}
+.hero-tagline {
+  font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  opacity: 0;
+  margin-bottom: 1rem;
+}
+.hero-tagline-ar {
+  font-family: var(--arabic);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  color: var(--muted);
+  direction: rtl;
+  opacity: 0;
+}
+.hero-meta {
+  position: absolute;
+  bottom: 5rem;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+}
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+}
+.hero-scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+}
+
+/* ═══ STORY SECTION ═══ */
+.story {
+  background: var(--bg-1);
+  padding-top: 18vh;
+  padding-bottom: 18vh;
+  border-top: 0.5px solid var(--line-2);
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.story-text p {
+  font-size: 1.05rem;
+  color: var(--cream-2);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+.story-text p.ar {
+  font-family: var(--arabic);
+  font-size: 1rem;
+  direction: rtl;
+  text-align: right;
+  color: var(--cream-2);
+  line-height: 2.2;
+  margin-top: 2rem;
+}
+.story-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.story-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(200,169,110,0.08), transparent 50%),
+    linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+  z-index: 2;
+}
+.story-visual-inner {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 30% 30%, rgba(200,169,110,0.15), transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(139,111,58,0.2), transparent 50%);
+  background-color: var(--bg-3);
+}
+.story-visual-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.story-visual-num {
+  font-family: var(--serif);
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 200;
+  color: var(--gold);
+  line-height: 1;
+}
+.story-visual-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.story-visual-frame {
+  position: absolute;
+  inset: 1.5rem;
+  border: 0.5px solid var(--gold);
+  opacity: 0.5;
+  z-index: 1;
+}
+@media (max-width: 900px) {
+  .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .story-visual { aspect-ratio: 3/2; }
+}
+
+/* ═══ STATISTICS ═══ */
+.stats {
+  background: var(--bg-2);
+  padding: 12vh 6vw;
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat {
+  position: relative;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.stat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%; bottom: 25%;
+  width: 0.5px;
+  background: var(--line);
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 200;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+  margin-bottom: 1rem;
+}
+.stat-num .plus { display: inline-block; margin-left: 0.05em; opacity: 0.7; }
+.stat-line {
+  width: 30px;
+  height: 1px;
+  background: var(--gold-dark);
+  margin: 0 auto 1rem;
+  transform-origin: left;
+}
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat-label-ar {
+  font-family: var(--arabic);
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  margin-top: 0.4rem;
+  opacity: 0.7;
+  direction: rtl;
+}
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2)::after { display: none; }
+}
+
+/* ═══ VISION & MISSION ═══ */
+.vm {
+  background: var(--bg-1);
+  padding: 18vh 6vw;
+}
+.vm-header {
+  text-align: center;
+  margin-bottom: 8rem;
+}
+.vm-header .section-eyebrow { justify-content: center; }
+.vm-header .section-eyebrow::before,
+.vm-header .section-eyebrow::after {
+  content: '';
+  width: 36px;
+  height: 0.5px;
+  background: var(--gold);
+}
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  position: relative;
+}
+.vm-grid::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 0.5px;
+  background: var(--line);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.vm-block {
+  padding: 0 2rem;
+  position: relative;
+}
+.vm-icon {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 12px rgba(200,169,110,0.4);
+}
+.vm-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.vm-quote {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--cream);
+  margin-bottom: 1.25rem;
+}
+.vm-quote em { color: var(--gold-light); font-style: italic; }
+.vm-quote-ar {
+  font-family: var(--arabic);
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 2;
+  direction: rtl;
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .vm-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .vm-grid::before { display: none; }
+  .vm-block { padding: 0; }
+}
+
+/* ═══ SERVICES ═══ */
+.services {
+  padding: 18vh 6vw;
+  background: var(--bg-0);
+  border-top: 0.5px solid var(--line-2);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-top: 5rem;
+}
+.service {
+  position: relative;
+  background: var(--bg-1);
+  padding: 3rem 2.5rem;
+  cursor: none;
+  transition: background 0.6s var(--ease-luxury);
+  overflow: hidden;
+}
+.service::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(200,169,110,0.1), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.service:hover::before { opacity: 1; }
+.service:hover { background: var(--bg-2); }
+.service-num {
+  position: absolute;
+  top: 1.75rem;
+  right: 2rem;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-2);
+}
+.service-icon {
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid var(--gold-dark);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: var(--gold);
+  transition: all 0.5s var(--ease-luxury);
+  position: relative;
+  z-index: 1;
+}
+.service:hover .service-icon {
+  border-color: var(--gold);
+  background: rgba(200,169,110,0.05);
+  transform: rotate(45deg);
+}
+.service:hover .service-icon span {
+  transform: rotate(-45deg);
+  color: var(--gold-light);
+}
+.service-icon span { transition: transform 0.5s var(--ease-luxury); }
+.service-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+  line-height: 1.25;
+}
+.service-title-ar {
+  font-family: var(--arabic);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  direction: rtl;
+  margin-bottom: 1.25rem;
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+}
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.85;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ WHY US ═══ */
+.why {
+  background: var(--bg-1);
+  padding: 18vh 6vw;
+  border-top: 0.5px solid var(--line-2);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  margin-top: 5rem;
+  border-top: 0.5px solid var(--line-2);
+}
+.why-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 2rem;
+  padding: 2.5rem 2rem;
+  border-bottom: 0.5px solid var(--line-2);
+  transition: background 0.5s var(--ease-luxury);
+  position: relative;
+}
+.why-item:nth-child(odd) { border-right: 0.5px solid var(--line-2); }
+.why-item:hover { background: var(--bg-2); }
+.why-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: linear-gradient(to right, rgba(200,169,110,0.06), transparent);
+  transition: width 0.6s var(--ease-luxury);
+  pointer-events: none;
+}
+.why-item:hover::before { width: 100%; }
+.why-num {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--gold-deep);
+  transition: color 0.5s;
+}
+.why-item:hover .why-num { color: var(--gold); }
+.why-content h4 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+.why-content .ar {
+  font-family: var(--arabic);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  direction: rtl;
+  text-align: right;
+  margin-bottom: 1rem;
+  opacity: 0.75;
+}
+.why-content p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why-item:nth-child(odd) { border-right: none; }
+}
+
+/* ═══ CLIENTS / COMMERCIAL ═══ */
+.clients {
+  background: var(--bg-2);
+  padding: 18vh 6vw;
+  border-top: 0.5px solid var(--line-2);
+}
+.clients-marquee {
+  margin-top: 5rem;
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  padding: 3rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.clients-track {
+  display: flex;
+  gap: 5rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.client-mark {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding: 0 2rem;
+}
+.client-mark-name {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-dark);
+  white-space: nowrap;
+  transition: color 0.4s;
+}
+.client-mark:hover .client-mark-name { color: var(--gold-light); }
+.client-mark-divider {
+  width: 6px; height: 6px;
+  background: var(--gold-deep);
+  transform: rotate(45deg);
+}
+.clients-detail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-top: 5rem;
+}
+.client-card {
+  background: var(--bg-1);
+  padding: 2.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.5s;
+}
+.client-card:hover { background: var(--bg-3); }
+.client-card-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-luxury);
+}
+.client-card:hover .client-card-bar { transform: scaleX(1); }
+.client-card[data-color="gold"] .client-card-bar { background: linear-gradient(90deg, #B8860B, #D4A843, #B8860B); }
+.client-card[data-color="blue"] .client-card-bar { background: linear-gradient(90deg, #4A9EBF, #87C5DA, #4A9EBF); }
+.client-card[data-color="teal"] .client-card-bar { background: linear-gradient(90deg, #00796B, #009B8D, #00796B); }
+.client-card[data-color="red"] .client-card-bar { background: linear-gradient(90deg, #991A00, #CC2200, #991A00); }
+.client-card-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+.client-card-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  line-height: 1.25;
+  transition: color 0.4s;
+}
+.client-card[data-color="gold"]:hover .client-card-name { color: #D4A843; }
+.client-card[data-color="blue"]:hover .client-card-name { color: #87C5DA; }
+.client-card[data-color="teal"]:hover .client-card-name { color: #009B8D; }
+.client-card[data-color="red"]:hover .client-card-name { color: #CC2200; }
+.client-card-name-ar {
+  font-family: var(--arabic);
+  font-size: 0.8rem;
+  color: var(--muted);
+  direction: rtl;
+  text-align: right;
+  margin-bottom: 1rem;
+}
+.client-card-scope {
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 0.5px solid var(--line-2);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+@media (max-width: 900px) {
+  .clients-detail { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══ PORTFOLIO ═══ */
+.portfolio {
+  background: var(--bg-1);
+  padding: 18vh 0 0;
+  border-top: 0.5px solid var(--line-2);
+}
+.portfolio-header {
+  padding: 0 6vw 6vh;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.portfolio-meta {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding: 1.75rem 6vw;
+  background: var(--bg-3);
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  align-items: center;
+}
+.pm-title-en {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--cream);
+  font-weight: 400;
+}
+.pm-title-num {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.pm-title-ar {
+  font-family: var(--arabic);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  direction: rtl;
+  text-align: left;
+  margin-top: 0.15rem;
+  opacity: 0.7;
+}
+.pm-cell {
+  border-left: 0.5px solid var(--line-2);
+  padding-left: 1.5rem;
+}
+.pm-cell-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.pm-cell-value {
+  font-size: 0.9rem;
+  color: var(--cream-2);
+}
+.portfolio-hero-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.95) saturate(1.05);
+  transform: scale(1.1);
+  transition: transform 1.6s var(--ease-luxury);
+}
+.portfolio-hero-img.in-view { transform: scale(1); }
+.portfolio-grid-2,
+.portfolio-grid-3 {
+  display: grid;
+  gap: 1.5px;
+  background: rgba(200,169,110,0.1);
+}
+.portfolio-grid-2 { grid-template-columns: 1fr 1fr; }
+.portfolio-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.pf-img {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.pf-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-luxury), filter 0.6s;
+  filter: brightness(0.9);
+}
+.pf-img:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.05);
+}
+.pf-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(to top, rgba(10,9,8,0.95), rgba(10,9,8,0.4) 60%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.6s var(--ease-luxury), opacity 0.6s;
+}
+.pf-img:hover .pf-label { transform: translateY(0); opacity: 1; }
+.pf-num {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--gold);
+  font-weight: 300;
+  line-height: 1;
+  padding-right: 1rem;
+  border-right: 0.5px solid rgba(200,169,110,0.4);
+}
+.pf-en {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--cream);
+  flex: 1;
+}
+.pf-ar {
+  font-family: var(--arabic);
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  direction: rtl;
+  opacity: 0.85;
+}
+.portfolio-quote {
+  background: var(--bg-0);
+  padding: 8vh 6vw;
+  text-align: center;
+  border-top: 0.5px solid var(--line-2);
+  border-bottom: 0.5px solid var(--line-2);
+}
+.portfolio-quote-en {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-style: italic;
+  color: var(--gold-light);
+  max-width: 720px;
+  margin: 0 auto 0.75rem;
+  line-height: 1.4;
+}
+.portfolio-quote-ar {
+  font-family: var(--arabic);
+  font-size: 1rem;
+  color: var(--muted);
+  direction: rtl;
+}
+.portfolio-materials {
+  background: var(--bg-3);
+  padding: 4vh 6vw;
+  border-top: 0.5px solid var(--line);
+}
+.materials-title {
+  font-size: 0.62rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--line);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.material {
+  background: var(--bg-1);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: background 0.4s;
+}
+.material:hover { background: var(--bg-3); }
+.material-en {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 0.25rem;
+}
+.material-ar {
+  font-family: var(--arabic);
+  font-size: 0.75rem;
+  color: var(--muted);
+  direction: rtl;
+}
+@media (max-width: 900px) {
+  .portfolio-meta { grid-template-columns: 1fr 1fr; }
+  .portfolio-grid-2 { grid-template-columns: 1fr; }
+  .portfolio-grid-3 { grid-template-columns: 1fr 1fr; }
+  .materials-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══ BRAND VALUES ═══ */
+.values {
+  padding: 18vh 6vw;
+  background: var(--bg-0);
+  text-align: center;
+  border-top: 0.5px solid var(--line-2);
+}
+.values-list {
+  margin-top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.value-row {
+  position: relative;
+  padding: 2.5rem 0;
+  border-bottom: 0.5px solid var(--line-2);
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 80px;
+  gap: 2rem;
+  align-items: center;
+  cursor: none;
+  overflow: hidden;
+}
+.value-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(200,169,110,0.06), transparent);
+  transform: translateX(-100%);
+  transition: transform 1s var(--ease-luxury);
+}
+.value-row:hover::before { transform: translateX(100%); }
+.value-num {
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--muted-2);
+  text-align: left;
+}
+.value-en {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  transition: color 0.4s, transform 0.5s var(--ease-luxury);
+  text-align: left;
+}
+.value-row:hover .value-en {
+  color: var(--gold);
+  transform: translateX(20px);
+}
+.value-ar {
+  font-family: var(--arabic);
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  direction: rtl;
+  text-align: right;
+  opacity: 0.7;
+  transition: opacity 0.4s, transform 0.5s var(--ease-luxury);
+}
+.value-row:hover .value-ar {
+  opacity: 1;
+  transform: translateX(-20px);
+}
+.value-arrow {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--muted-2);
+  text-align: right;
+  transition: color 0.4s, transform 0.5s var(--ease-luxury);
+}
+.value-row:hover .value-arrow {
+  color: var(--gold);
+  transform: translateX(10px);
+}
+
+/* ═══ CONTACT / CLOSING ═══ */
+.contact {
+  background: var(--bg-1);
+  padding: 18vh 6vw 12vh;
+  position: relative;
+  overflow: hidden;
+  border-top: 0.5px solid var(--line);
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(200,169,110,0.06), transparent 60%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+.contact-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+}
+.contact-mark {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  line-height: 1;
+  text-indent: 0.4em;
+  margin-bottom: 0.75rem;
+}
+.contact-mark-ar {
+  font-family: var(--arabic);
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  opacity: 0.85;
+}
+.contact-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 0 auto 3rem;
+  max-width: 240px;
+  opacity: 0.5;
+}
+.contact-divider .line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--gold);
+  transform-origin: center;
+  transform: scaleX(0);
+}
+.contact-divider .diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.contact-words {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-style: italic;
+  color: var(--cream);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.contact-words em { color: var(--gold-light); font-style: italic; }
+.contact-words-ar {
+  font-family: var(--arabic);
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 5rem;
+  direction: rtl;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-bottom: 5rem;
+  text-align: left;
+}
+.contact-cell {
+  background: var(--bg-2);
+  padding: 1.75rem 1.5rem;
+}
+.contact-cell-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.contact-cell-value {
+  font-size: 0.85rem;
+  color: var(--cream-2);
+  line-height: 1.6;
+  word-break: break-word;
+}
+.contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  border: 0.5px solid var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  cursor: none;
+  transition: all 0.6s var(--ease-luxury);
+  position: relative;
+  overflow: hidden;
+}
+.contact-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateX(-100%);
+  transition: transform 0.6s var(--ease-luxury);
+  z-index: -1;
+}
+.contact-cta:hover { color: var(--bg-0); border-color: var(--gold); letter-spacing: 0.5em; }
+.contact-cta:hover::before { transform: translateX(0); }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: var(--bg-0);
+  padding: 4rem 6vw 2.5rem;
+  text-align: center;
+  border-top: 0.5px solid var(--line);
+}
+.footer-mark {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.footer-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--muted-2);
+}
+
+/* Reduce motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .reveal-up > *, .split-word > span,
+  .hero-mark span, .hero-pretitle, .hero-mark-ar,
+  .hero-tagline, .hero-tagline-ar, .hero-meta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━━━━━━━━ AMBIENT LAYERS ━━━━━━━━━━━━━━━━ -->
+<div class="ambient-glow"></div>
+<div class="particles" id="particles"></div>
+
+<!-- ━━━━━━━━━━━━━━━━ CUSTOM CURSOR ━━━━━━━━━━━━━━━━ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ━━━━━━━━━━━━━━━━ PRELOADER ━━━━━━━━━━━━━━━━ -->
+<div class="preloader" id="preloader">
+  <div class="pre-mark" id="preMark"></div>
+  <div class="pre-line" id="preLine"></div>
+  <div class="pre-text" id="preText">A Curated Experience · 2025</div>
+  <div class="pre-progress"><div class="pre-progress-fill" id="preFill"></div></div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━ SCROLL PROGRESS ━━━━━━━━━━━━━━━━ -->
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+
+<!-- ━━━━━━━━━━━━━━━━ NAVIGATION ━━━━━━━━━━━━━━━━ -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    YALDA <span class="nav-logo-ar">يـلـدا</span>
+  </div>
+  <div class="nav-menu">
+    <a href="#story" data-link>Story</a>
+    <a href="#services" data-link>Services</a>
+    <a href="#portfolio" data-link>Portfolio</a>
+    <a href="#contact" data-link>Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta" data-link>Get In Touch</a>
+</nav>
+
+<!-- ━━━━━━━━━━━━━━━━ HERO ━━━━━━━━━━━━━━━━ -->
+<section class="hero" id="hero">
+  <div class="hero-frame" id="heroFrame"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <div class="hero-pretitle" id="heroPretitle">— A House Of Refined Living —</div>
+  <h1 class="hero-mark" id="heroMark">
+    <span>Y</span><span>A</span><span>L</span><span>D</span><span>A</span>
+  </h1>
+  <div class="hero-mark-ar" id="heroMarkAr">يـلـدا</div>
+  <div class="hero-line" id="heroLine"></div>
+  <div class="hero-tagline" id="heroTagline">Luxury Furniture &amp; Interior Design · Kuwait</div>
+  <div class="hero-tagline-ar" id="heroTaglineAr">أثاث فاخر وتصميم داخلي · الكويت</div>
+
+  <div class="hero-meta" id="heroMeta">
+    <span>Established 2005</span>
+    <span>·</span>
+    <span>Kuwait City</span>
+    <span>·</span>
+    <span>Company Profile</span>
+  </div>
+
+  <div class="hero-scroll-cue" id="heroScrollCue">Scroll</div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ STORY ━━━━━━━━━━━━━━━━ -->
+<section class="section story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <div class="section-eyebrow reveal">01 — The Story</div>
+        <h2 class="section-title reveal">Where Luxury<br><em>Finds Its Home.</em></h2>
+        <div class="section-title-ar reveal">حيثُ يجد الرقيُّ مكانَه</div>
+        <p class="reveal">Yalda Palace was founded in Kuwait in 2005 with a singular ambition: to redefine the standards of luxury living across the Gulf. What began as a curated boutique for the world's most prestigious textile brands evolved into one of Kuwait's most distinguished names in high-end furniture, bespoke interior design, and premium home textiles.</p>
+        <p class="reveal">Over two decades, Yalda has built an unrivalled reputation by uniting exceptional craftsmanship with an intimate understanding of its clientele — those who regard their home as a true reflection of their identity.</p>
+        <p class="ar reveal">على مدار عقدَين، أرست يلدا سمعةً لا مثيل لها، بجمعها بين الحرفية الاستثنائية وفهمٍ عميق لعملائها — أولئك الذين يرون في منازلهم انعكاساً حقيقياً لهويتهم.</p>
+      </div>
+      <div class="story-visual reveal">
+        <div class="story-visual-inner"></div>
+        <div class="story-visual-frame"></div>
+        <div class="story-visual-mark">
+          <div class="story-visual-num"><span data-counter="20" data-suffix="+">0</span></div>
+          <div class="story-visual-label">Years of Refinement · سنوات من الرقي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ STATS ━━━━━━━━━━━━━━━━ -->
+<section class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat reveal">
+      <span class="stat-num"><span data-counter="20" data-suffix="">0</span><span class="plus">+</span></span>
+      <div class="stat-line"></div>
+      <div class="stat-label">Years of Excellence</div>
+      <div class="stat-label-ar">سنوات من التميز</div>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num"><span data-counter="9" data-suffix="">0</span></span>
+      <div class="stat-line"></div>
+      <div class="stat-label">Locations &amp; Showrooms</div>
+      <div class="stat-label-ar">معرض ومقر</div>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num"><span data-counter="7" data-suffix="">0</span></span>
+      <div class="stat-line"></div>
+      <div class="stat-label">Global Fabric Sources</div>
+      <div class="stat-label-ar">مصادر عالمية للأقمشة</div>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num"><span data-counter="1" data-suffix="">0</span></span>
+      <div class="stat-line"></div>
+      <div class="stat-label">In-House Factory</div>
+      <div class="stat-label-ar">مصنعنا الخاص</div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ VISION & MISSION ━━━━━━━━━━━━━━━━ -->
+<section class="vm" id="vm">
+  <div class="container">
+    <div class="vm-header">
+      <div class="section-eyebrow reveal">02 — Vision &amp; Mission · الرؤية والرسالة</div>
+      <h2 class="section-title reveal">A Promise<br>Beyond <em>Possession.</em></h2>
+      <div class="section-title-ar reveal" style="text-align:center;">وعدٌ يتجاوز الامتلاك</div>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-block reveal">
+        <div class="vm-icon"></div>
+        <div class="vm-label">Our Vision · رؤيتنا</div>
+        <p class="vm-quote">To be the <em>benchmark</em> of luxury living in the Arab world.</p>
+        <p class="vm-quote-ar">أن نكون المعيار المرجعي لحياة الرقي والفخامة في العالم العربي.</p>
+      </div>
+      <div class="vm-block reveal">
+        <div class="vm-icon"></div>
+        <div class="vm-label">Our Mission · رسالتنا</div>
+        <p class="vm-quote">To inspire, design, and deliver <em>extraordinary</em> living spaces — transforming every client's vision into a timeless reality.</p>
+        <p class="vm-quote-ar">إلهام العملاء وتصميم مساحات معيشية استثنائية وتسليمها — لتحويل رؤية كل عميل إلى واقع لا يتقادم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ SERVICES ━━━━━━━━━━━━━━━━ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-eyebrow reveal">03 — Services · خدماتنا</div>
+    <h2 class="section-title reveal">A Complete World<br>Of <em>Refined Living.</em></h2>
+    <div class="section-title-ar reveal">عالمٌ متكامل من الحياة الراقية</div>
+
+    <div class="services-grid">
+      <div class="service" data-tilt>
+        <div class="service-num">01 / 06</div>
+        <div class="service-icon"><span>✦</span></div>
+        <h3 class="service-title">Bespoke Furniture<br>Manufacturing</h3>
+        <div class="service-title-ar">تصنيع الأثاث المخصص</div>
+        <p class="service-desc">Custom-crafted furniture designed to your exact specifications, produced in our state-of-the-art Kuwaiti factory by master craftsmen using premium materials.</p>
+      </div>
+      <div class="service" data-tilt>
+        <div class="service-num">02 / 06</div>
+        <div class="service-icon"><span>◈</span></div>
+        <h3 class="service-title">Interior Design<br>&amp; Decoration</h3>
+        <div class="service-title-ar">التصميم الداخلي والديكور</div>
+        <p class="service-desc">End-to-end interior design by our in-house Spanish Interior Designer, delivering elegant, modern, luxury concepts tailored to each space and lifestyle.</p>
+      </div>
+      <div class="service" data-tilt>
+        <div class="service-num">03 / 06</div>
+        <div class="service-icon"><span>❋</span></div>
+        <h3 class="service-title">Luxury Fabric<br>&amp; Textile Retail</h3>
+        <div class="service-title-ar">بيع الأقمشة والمنسوجات الفاخرة</div>
+        <p class="service-desc">An unmatched curated selection of prestigious fabric brands sourced from Italy, USA, Belgium, France, Portugal, India, and Turkey — all under one roof.</p>
+      </div>
+      <div class="service" data-tilt>
+        <div class="service-num">04 / 06</div>
+        <div class="service-icon"><span>◻</span></div>
+        <h3 class="service-title">Curtain<br>&amp; Upholstery Solutions</h3>
+        <div class="service-title-ar">حلول الستائر والتنجيد</div>
+        <p class="service-desc">Premium curtain design and upholstery services for residential and commercial spaces, using the finest imported textiles available in Kuwait.</p>
+      </div>
+      <div class="service" data-tilt>
+        <div class="service-num">05 / 06</div>
+        <div class="service-icon"><span>◯</span></div>
+        <h3 class="service-title">Home Accessories<br>&amp; Décor</h3>
+        <div class="service-title-ar">الإكسسوارات ومستلزمات المنزل</div>
+        <p class="service-desc">A refined collection of luxury home accessories and niche décor pieces that complete every interior — from statement sculptures to artisan accents.</p>
+      </div>
+      <div class="service" data-tilt>
+        <div class="service-num">06 / 06</div>
+        <div class="service-icon"><span>◆</span></div>
+        <h3 class="service-title">Commercial<br>&amp; Project Fit-Out</h3>
+        <div class="service-title-ar">تجهيز المشاريع التجارية</div>
+        <p class="service-desc">Full-scope turnkey solutions for luxury hotels, palaces, ballrooms, and corporate spaces — from concept through to final installation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ WHY US ━━━━━━━━━━━━━━━━ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-eyebrow reveal">04 — Why Yalda · لماذا يلدا</div>
+    <h2 class="section-title reveal">The <em>Yalda</em><br>Difference.</h2>
+    <div class="section-title-ar reveal">ما يميّز يلدا</div>
+
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-num">01</div>
+        <div class="why-content">
+          <h4>Two Decades of Mastery</h4>
+          <div class="ar">عقدان من الاحتراف</div>
+          <p>Since 2005, we have refined every aspect of our craft. Our experience translates directly into superior outcomes for every client.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">02</div>
+        <div class="why-content">
+          <h4>World-Class Sourcing</h4>
+          <div class="ar">مصادر عالمية المستوى</div>
+          <p>Our fabric and textile supply chain spans 7 countries across Europe and Asia — materials unavailable anywhere else in Kuwait.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">03</div>
+        <div class="why-content">
+          <h4>In-House Design Expertise</h4>
+          <div class="ar">خبرة تصميم داخلية</div>
+          <p>Our resident Spanish Interior Designer brings international sensibilities and decades of luxury project experience to every engagement.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">04</div>
+        <div class="why-content">
+          <h4>Own Manufacturing Facility</h4>
+          <div class="ar">مصنعنا الخاص</div>
+          <p>Our Kuwaiti factory allows full control over quality, customisation, and lead times — bespoke pieces no off-the-shelf product can match.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">05</div>
+        <div class="why-content">
+          <h4>Exclusive Brand Partnerships</h4>
+          <div class="ar">شراكات علامات حصرية</div>
+          <p>Home to exclusive collections including Fendi House Textiles, Villa Armani, and Agatha — luxury experiences nowhere else in Kuwait.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">06</div>
+        <div class="why-content">
+          <h4>Trend-Forward Research</h4>
+          <div class="ar">بحث مستمر في الاتجاهات</div>
+          <p>Our expert buyers attend all major international design fairs, ensuring our offering reflects the most current global luxury trends.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ CLIENTS ━━━━━━━━━━━━━━━━ -->
+<section class="clients" id="clients">
+  <div class="container">
+    <div class="section-eyebrow reveal">05 — Trusted By · يثق بنا</div>
+    <h2 class="section-title reveal">Signature Projects.<br><em>Distinguished Partners.</em></h2>
+    <div class="section-title-ar reveal">مشاريع بارزة وشركاء مميّزون</div>
+
+    <!-- Marquee -->
+    <div class="clients-marquee">
+      <div class="clients-track">
+        <div class="client-mark"><span class="client-mark-name">ARABELLA HOTEL</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">MARINA HOTEL · KUWAIT</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">AL SALAM INTERNATIONAL HOSPITAL</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">AMERICAN UNIVERSITY OF THE MIDDLE EAST</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">FENDI HOUSE TEXTILES</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">VILLA ARMANI</span></div>
+        <div class="client-mark-divider"></div>
+        <!-- Repeat for seamless loop -->
+        <div class="client-mark"><span class="client-mark-name">ARABELLA HOTEL</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">MARINA HOTEL · KUWAIT</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">AL SALAM INTERNATIONAL HOSPITAL</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">AMERICAN UNIVERSITY OF THE MIDDLE EAST</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">FENDI HOUSE TEXTILES</span></div>
+        <div class="client-mark-divider"></div>
+        <div class="client-mark"><span class="client-mark-name">VILLA ARMANI</span></div>
+        <div class="client-mark-divider"></div>
+      </div>
+    </div>
+
+    <!-- Detail cards -->
+    <div class="clients-detail">
+      <div class="client-card reveal" data-color="gold">
+        <div class="client-card-bar"></div>
+        <div class="client-card-tag">Hospitality</div>
+        <div class="client-card-name">Arabella Hotel</div>
+        <div class="client-card-name-ar">فندق أربيلا</div>
+        <div class="client-card-scope">Full Interior Fit-Out · Lobby Seating · Drapery</div>
+      </div>
+      <div class="client-card reveal" data-color="blue">
+        <div class="client-card-bar"></div>
+        <div class="client-card-tag">Hospitality</div>
+        <div class="client-card-name">Marina Hotel Kuwait</div>
+        <div class="client-card-name-ar">فندق مارينا · الكويت</div>
+        <div class="client-card-scope">Custom Upholstery · Curtains · Coordination</div>
+      </div>
+      <div class="client-card reveal" data-color="teal">
+        <div class="client-card-bar"></div>
+        <div class="client-card-tag">Healthcare</div>
+        <div class="client-card-name">Al Salam International Hospital</div>
+        <div class="client-card-name-ar">مستشفى السلام الدولي</div>
+        <div class="client-card-scope">Healthcare-Grade Bespoke Seating</div>
+      </div>
+      <div class="client-card reveal" data-color="red">
+        <div class="client-card-bar"></div>
+        <div class="client-card-tag">Education</div>
+        <div class="client-card-name">American University of the Middle East</div>
+        <div class="client-card-name-ar">جامعة الشرق الأوسط الأمريكية</div>
+        <div class="client-card-scope">Campus Interior Fit-Out · Custom Upholstery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ PORTFOLIO ━━━━━━━━━━━━━━━━ -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header">
+    <div class="section-eyebrow reveal">06 — Portfolio · أعمالنا</div>
+    <h2 class="section-title reveal">Selected <em>Works.</em></h2>
+    <div class="section-title-ar reveal">مختارات من مشاريعنا</div>
+  </div>
+
+  <div class="portfolio-meta reveal">
+    <div>
+      <div class="pm-title-num">Project N°01</div>
+      <div class="pm-title-en">M. Saad Marzouq Al-Azmi</div>
+      <div class="pm-title-ar">السيد سعد مرزوق العازمي</div>
+    </div>
+    <div class="pm-cell">
+      <div class="pm-cell-label">Type</div>
+      <div class="pm-cell-value">Private Residence</div>
+    </div>
+    <div class="pm-cell">
+      <div class="pm-cell-label">Scope</div>
+      <div class="pm-cell-value">Full Design &amp; Fit-Out</div>
+    </div>
+    <div class="pm-cell">
+      <div class="pm-cell-label">Location</div>
+      <div class="pm-cell-value">Kuwait</div>
+    </div>
+  </div>
+
+  <!-- Hero image -->
+  <div class="pf-img" style="aspect-ratio:16/8;">
+    <img class="portfolio-hero-img" src="assets/MSAAAD_ALAZMI_page-0001.jpg" alt="Grand Reception Hall" data-parallax>
+  </div>
+
+  <!-- Two-column -->
+  <div class="portfolio-grid-2">
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0002.jpg" alt="Reception 02" loading="lazy">
+      <div class="pf-label"><span class="pf-num">02</span><span class="pf-en">Entry View</span><span class="pf-ar">المدخل</span></div>
+    </div>
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0003.jpg" alt="Family Lounge" loading="lazy">
+      <div class="pf-label"><span class="pf-num">03</span><span class="pf-en">Family Lounge</span><span class="pf-ar">صالة العائلة</span></div>
+    </div>
+  </div>
+
+  <!-- Quote interlude -->
+  <div class="portfolio-quote">
+    <div class="portfolio-quote-en reveal">"Every surface is a deliberate choice. Every shadow, a designed effect."</div>
+    <div class="portfolio-quote-ar reveal">كل سطح هو اختيار مدروس. كل ظل، أثرٌ مصمَّم.</div>
+  </div>
+
+  <!-- Three-column -->
+  <div class="portfolio-grid-3">
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0004.jpg" alt="Ceiling Detail" loading="lazy">
+      <div class="pf-label"><span class="pf-num">04</span><span class="pf-en">Ceiling Detail</span><span class="pf-ar">تفاصيل السقف</span></div>
+    </div>
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0006.jpg" alt="Living Area" loading="lazy">
+      <div class="pf-label"><span class="pf-num">05</span><span class="pf-en">Living Area</span><span class="pf-ar">صالة الجلوس</span></div>
+    </div>
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0007.jpg" alt="Formal Majlis" loading="lazy">
+      <div class="pf-label"><span class="pf-num">06</span><span class="pf-en">Formal Majlis</span><span class="pf-ar">المجلس الرسمي</span></div>
+    </div>
+  </div>
+
+  <!-- Two-column -->
+  <div class="portfolio-grid-2">
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0008.jpg" alt="Main Lounge" loading="lazy">
+      <div class="pf-label"><span class="pf-num">07</span><span class="pf-en">Main Lounge</span><span class="pf-ar">الصالة الرئيسية</span></div>
+    </div>
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0009.jpg" alt="Aerial Perspective" loading="lazy">
+      <div class="pf-label"><span class="pf-num">08</span><span class="pf-en">Aerial Perspective</span><span class="pf-ar">منظور علوي</span></div>
+    </div>
+  </div>
+
+  <!-- Two-column final -->
+  <div class="portfolio-grid-2">
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0010.jpg" alt="Connecting Corridor" loading="lazy">
+      <div class="pf-label"><span class="pf-num">09</span><span class="pf-en">Connecting Corridor</span><span class="pf-ar">الممر الرابط</span></div>
+    </div>
+    <div class="pf-img reveal">
+      <img src="assets/MSAAAD_ALAZMI_page-0011.jpg" alt="Final Composition" loading="lazy">
+      <div class="pf-label"><span class="pf-num">10</span><span class="pf-en">Final Composition</span><span class="pf-ar">التكوين النهائي</span></div>
+    </div>
+  </div>
+
+  <!-- Materials strip -->
+  <div class="portfolio-materials">
+    <div class="materials-title">Materials &amp; Signature Elements · المواد والعناصر المميزة</div>
+    <div class="materials-grid">
+      <div class="material reveal"><div class="material-en">Calacatta Marble</div><div class="material-ar">رخام كالاكاتا</div></div>
+      <div class="material reveal"><div class="material-en">Bouclé &amp; Velvet</div><div class="material-ar">بوكليه ومخمل</div></div>
+      <div class="material reveal"><div class="material-en">Brushed Brass</div><div class="material-ar">نحاس مصقول</div></div>
+      <div class="material reveal"><div class="material-en">Sculptural Lighting</div><div class="material-ar">إضاءة نحتية</div></div>
+      <div class="material reveal"><div class="material-en">Custom Upholstery</div><div class="material-ar">تنجيد مخصص</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ VALUES ━━━━━━━━━━━━━━━━ -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="justify-content:center;">07 — Brand Values · قيم العلامة</div>
+    <h2 class="section-title reveal">What We<br><em>Stand For.</em></h2>
+    <div class="section-title-ar reveal" style="text-align:center;">ما تقوم عليه يلدا</div>
+
+    <div class="values-list">
+      <div class="value-row" data-tilt>
+        <div class="value-num">01</div>
+        <div class="value-en">Refinement</div>
+        <div class="value-ar">الـرقي</div>
+        <div class="value-arrow">→</div>
+      </div>
+      <div class="value-row" data-tilt>
+        <div class="value-num">02</div>
+        <div class="value-en">Authenticity</div>
+        <div class="value-ar">الأصــالة</div>
+        <div class="value-arrow">→</div>
+      </div>
+      <div class="value-row" data-tilt>
+        <div class="value-num">03</div>
+        <div class="value-en">Craftsmanship</div>
+        <div class="value-ar">الحـرفـية</div>
+        <div class="value-arrow">→</div>
+      </div>
+      <div class="value-row" data-tilt>
+        <div class="value-num">04</div>
+        <div class="value-en">Trust</div>
+        <div class="value-ar">الثقـة</div>
+        <div class="value-arrow">→</div>
+      </div>
+      <div class="value-row" data-tilt>
+        <div class="value-num">05</div>
+        <div class="value-en">Innovation</div>
+        <div class="value-ar">الابتـكـار</div>
+        <div class="value-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━━━ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center;">08 — Contact · تواصل معنا</div>
+    <div class="contact-mark reveal">YALDA</div>
+    <div class="contact-mark-ar reveal">يـلـدا</div>
+
+    <div class="contact-divider">
+      <div class="line"></div>
+      <div class="diamond reveal"></div>
+      <div class="line"></div>
+    </div>
+
+    <p class="contact-words reveal">Where luxury becomes <em>a way of life.</em></p>
+    <p class="contact-words-ar reveal">حيث تصبح الفخامة أسلوب حياة</p>
+
+    <div class="contact-grid">
+      <div class="contact-cell reveal">
+        <div class="contact-cell-label">Founder</div>
+        <div class="contact-cell-value">Mohammed Hussien Zenel Mo'meni<br><span style="color:var(--muted);font-size:0.78rem;">Owner &amp; General Manager</span></div>
+      </div>
+      <div class="contact-cell reveal">
+        <div class="contact-cell-label">Email</div>
+        <div class="contact-cell-value">Yaldagroupkw@gmail.com</div>
+      </div>
+      <div class="contact-cell reveal">
+        <div class="contact-cell-label">Telephone</div>
+        <div class="contact-cell-value">+965 2431 4961<br>+965 2249 3691</div>
+      </div>
+      <div class="contact-cell reveal">
+        <div class="contact-cell-label">Headquarters</div>
+        <div class="contact-cell-value">Kuwait City<br><span style="font-family:var(--arabic);direction:rtl;">مدينة الكويت</span></div>
+      </div>
+    </div>
+
+    <a href="mailto:Yaldagroupkw@gmail.com" class="contact-cta reveal">Begin Your Project →</a>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ FOOTER ━━━━━━━━━━━━━━━━ -->
+<footer class="footer">
+  <div class="footer-mark">YALDA</div>
+  <div class="footer-sub">Luxury Furniture &amp; Interior Design · Est. 2005</div>
+  <div class="footer-copy">© 2025 Yalda Palace Group · جميع الحقوق محفوظة</div>
+</footer>
+
+
+<!-- ━━━━━━━━━━━━━━━━ SCRIPTS ━━━━━━━━━━━━━━━━ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  // ───────────────────────────────────────────
+  // Build preloader letters synchronously (no GSAP needed)
+  // ───────────────────────────────────────────
+  (function buildPreloader() {
+    const mark = document.getElementById('preMark');
+    if (mark && !mark.children.length) {
+      ['Y','A','L','D','A'].forEach(l => {
+        const span = document.createElement('span');
+        span.textContent = l;
+        mark.appendChild(span);
+      });
+    }
+  })();
+
+  // ───────────────────────────────────────────
+  // Particles (no GSAP needed)
+  // ───────────────────────────────────────────
+  (function particles() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (12 + Math.random() * 18) + 's';
+      p.style.animationDelay = -Math.random() * 25 + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.5;
+      p.style.transform = `scale(${0.6 + Math.random() * 1.4})`;
+      container.appendChild(p);
+    }
+  })();
+
+  // Body initially locked during preloader
+  document.body.style.overflow = 'hidden';
+
+  // ───────────────────────────────────────────
+  // STATIC FALLBACK — runs if GSAP didn't load
+  // ───────────────────────────────────────────
+  function staticFallback() {
+    const pre = document.getElementById('preloader');
+    if (pre) pre.style.display = 'none';
+    document.body.style.overflow = 'visible';
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    ['heroPretitle','heroMarkAr','heroTagline','heroTaglineAr','heroMeta','heroFrame','heroScrollCue']
+      .forEach(id => { const el = document.getElementById(id); if (el) { el.style.opacity = '1'; el.style.filter = 'none'; } });
+    document.querySelectorAll('.hero-corner').forEach(el => el.style.opacity = '1');
+    document.querySelectorAll('#heroMark span').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('#heroLine, #preLine').forEach(el => el.style.width = '200px');
+    document.querySelectorAll('.stat-line, .contact-divider .line, .vm-grid::before').forEach(el => el.style.transform = 'scaleX(1)');
+    document.querySelectorAll('.portfolio-hero-img').forEach(el => el.style.transform = 'scale(1)');
+    document.querySelectorAll('[data-counter]').forEach(el => { el.textContent = el.dataset.counter; });
+    const grid = document.querySelector('.vm-grid');
+    if (grid) grid.classList.add('vm-grid--active');
+  }
+
+  // Inject vm-grid--active style
+  const __style = document.createElement('style');
+  __style.textContent = `
+    .vm-grid--active::before { transform: scaleY(1) !important; transition: transform 1.6s var(--ease-luxury); }
+  `;
+  document.head.appendChild(__style);
+
+  // If GSAP didn't load within a reasonable time, fall back
+  if (typeof gsap === 'undefined') {
+    setTimeout(() => {
+      if (typeof gsap === 'undefined') staticFallback();
+    }, 800);
+    return;
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // GSAP IS AVAILABLE — RUN FULL ANIMATIONS
+  // ═══════════════════════════════════════════════════════
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // ── PRELOADER ──
+  const preTL = gsap.timeline({
+    onComplete: () => {
+      const pre = document.getElementById('preloader');
+      if (pre) pre.style.display = 'none';
+      heroEnter();
+    }
+  });
+  preTL
+    .to('#preMark span', { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.06 })
+    .to('#preLine', { width: 200, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+    .to('#preText', { opacity: 0.8, duration: 0.8 }, '-=0.4')
+    .to('#preFill', { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, '-=0.4')
+    .to('#preloader', { yPercent: -100, duration: 1.3, ease: 'expo.inOut', delay: 0.2 });
+
+  // ── CUSTOM CURSOR ──
+  if (!window.matchMedia('(max-width: 768px)').matches) {
+    const c = document.getElementById('cursor');
+    const d = document.getElementById('cursorDot');
+    let mx = window.innerWidth/2, my = window.innerHeight/2;
+    let cx = mx, cy = my;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      gsap.to(d, { x: mx, y: my, duration: 0.15, ease: 'power2.out' });
+    });
+    function loop() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      c.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+    document.querySelectorAll('a, button, .service, .why-item, .client-card, .pf-img, .value-row, .contact-cta').forEach(el => {
+      el.addEventListener('mouseenter', () => c.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => c.classList.remove('is-hover'));
+    });
+  }
+
+  // ── HERO ENTRANCE (called after preloader) ──
+  function heroEnter() {
+    document.body.style.overflow = 'visible';
+    const tl = gsap.timeline();
+    tl.to('#heroPretitle', { opacity: 1, duration: 1, ease: 'power2.out' })
+      .to('#heroMark span', { y: 0, opacity: 1, rotateX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.08 }, '-=0.5')
+      .to('#heroMarkAr', { opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' }, '-=0.6')
+      .to('#heroLine', { width: 200, duration: 1, ease: 'power3.out' }, '-=0.4')
+      .to(['#heroTagline', '#heroTaglineAr'], { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.15 }, '-=0.4')
+      .to(['#heroFrame', '.hero-corner'], { opacity: 1, duration: 1.6, ease: 'power2.out' }, '-=1.2')
+      .to('#heroMeta', { opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.5')
+      .to('#heroScrollCue', { opacity: 0.6, duration: 1 }, '-=0.3');
+
+    const heroMark = document.getElementById('heroMark');
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 14;
+      const y = (e.clientY / window.innerHeight - 0.5) * 14;
+      gsap.to(heroMark, { x, y, duration: 1.2, ease: 'power2.out' });
+    });
+  }
+
+  // ── SCROLL PROGRESS + NAV ──
+  const fill = document.getElementById('scrollFill');
+  const nav = document.getElementById('nav');
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (nav) {
+      if (window.scrollY > 100) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  // ── REVEAL ANIMATIONS ──
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, y: 50 }, {
+        opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // ── COUNTERS ──
+    document.querySelectorAll('[data-counter]').forEach(el => {
+      const target = parseInt(el.dataset.counter, 10);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target, duration: 2.2, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none none' },
+        onUpdate: () => { el.textContent = Math.round(obj.val); }
+      });
+    });
+
+    // ── STAT LINES ──
+    gsap.utils.toArray('.stat-line').forEach(el => {
+      gsap.fromTo(el, { scaleX: 0 }, {
+        scaleX: 1, duration: 1.3, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' }
+      });
+    });
+
+    // ── VM DIVIDER ──
+    const vmGrid = document.querySelector('.vm-grid');
+    if (vmGrid) ScrollTrigger.create({ trigger: vmGrid, start: 'top 70%', onEnter: () => vmGrid.classList.add('vm-grid--active') });
+
+    // ── SERVICES STAGGER ──
+    gsap.from('.service', {
+      opacity: 0, y: 80, duration: 1.1, ease: 'power3.out', stagger: 0.08,
+      scrollTrigger: { trigger: '.services-grid', start: 'top 75%' }
+    });
+
+    // ── WHY STAGGER ──
+    gsap.from('.why-item', {
+      opacity: 0, y: 60, duration: 0.9, ease: 'power3.out', stagger: 0.1,
+      scrollTrigger: { trigger: '.why-grid', start: 'top 75%' }
+    });
+
+    // ── CLIENT CARDS ──
+    gsap.from('.client-card', {
+      opacity: 0, y: 60, duration: 1, ease: 'power3.out', stagger: 0.12,
+      scrollTrigger: { trigger: '.clients-detail', start: 'top 80%' }
+    });
+
+    // ── PORTFOLIO HERO + PARALLAX ──
+    const heroImg = document.querySelector('.portfolio-hero-img');
+    if (heroImg) {
+      ScrollTrigger.create({ trigger: heroImg, start: 'top 90%', onEnter: () => heroImg.classList.add('in-view') });
+      gsap.to('[data-parallax]', {
+        yPercent: -10, ease: 'none',
+        scrollTrigger: { trigger: '[data-parallax]', start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    }
+
+    // ── PORTFOLIO IMAGES ──
+    gsap.utils.toArray('.portfolio-grid-2 .pf-img, .portfolio-grid-3 .pf-img').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 40, scale: 1.04 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%' } }
+      );
+    });
+
+    // ── VALUES ──
+    gsap.from('.value-row', {
+      opacity: 0, x: -40, duration: 0.9, ease: 'power3.out', stagger: 0.12,
+      scrollTrigger: { trigger: '.values-list', start: 'top 75%' }
+    });
+
+    // ── CONTACT ──
+    gsap.fromTo('.contact-divider .line', { scaleX: 0 }, {
+      scaleX: 1, duration: 1.3, ease: 'power3.out', stagger: 0.15,
+      scrollTrigger: { trigger: '.contact-divider', start: 'top 85%' }
+    });
+    gsap.from('.contact-cell', {
+      opacity: 0, y: 40, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' }
+    });
+    gsap.from('.contact-mark', {
+      scale: 0.94, opacity: 0, duration: 1.4, ease: 'expo.out',
+      scrollTrigger: { trigger: '.contact', start: 'top 70%' }
+    });
+
+    // ── EYEBROW DRIFT ──
+    if (!window.matchMedia('(max-width: 900px)').matches) {
+      gsap.utils.toArray('.section-eyebrow').forEach(el => {
+        gsap.to(el, {
+          x: 30, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+        });
+      });
+    }
+  }
+
+  // ── SERVICE CARD GLOW FOLLOW ──
+  document.querySelectorAll('.service').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // ── SMOOTH ANCHOR LINKS ──
+  document.querySelectorAll('[data-link]').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
